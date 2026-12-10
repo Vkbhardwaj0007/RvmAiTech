@@ -3,17 +3,15 @@ const { protect, requireAdmin } = require('../middleware/auth');
 const { upload } = require('../middleware/upload');
 const { uploadLimiter } = require('../middleware/publicLimit');
 const { publicUrlFor } = require('../lib/publicUrl');
+const { isSupabaseStorageEnabled, uploadToSupabaseStorage } = require('../lib/supabaseStorage');
 
 /**
- * Admin-only media upload.
- *
- * The response URL is never built from a bare `req.get('host')`: that header is
- * attacker-controlled, so a crafted request makes the API hand back a URL on
- * someone else's domain, which an admin then saves into the CMS in good faith.
- *
- * It is also NOT built from the client's origin — an earlier attempt at the
- * fix did that, and broke every upload in development, because the frontend
- * (5173) does not serve `/uploads`; this API (4000) does. See lib/publicUrl.js.
+ * Admin-only media upload route (Hinglish guide):
+ * 1. Sirf logged-in admin hi upload kar sakta hai (protect + requireAdmin).
+ * 2. Agar `.env` / Render me Supabase Storage configured hai (`SUPABASE_URL` +
+ *    `SUPABASE_SERVICE_ROLE_KEY`), to file Supabase Storage bucket me permanently
+ *    upload hogi aur public HTTPS URL return hoga.
+ * 3. Warna local `/uploads/` folder fallback use hota hai.
  */
 router.post(
   '/',
@@ -32,10 +30,25 @@ router.post(
       }
       next();
     }),
-  (req, res) => {
+  async (req, res, next) => {
     if (!req.file) return res.status(400).json({ message: 'No file received' });
 
-    res.json({ url: publicUrlFor(req, `/uploads/${req.file.filename}`) });
+    try {
+      if (isSupabaseStorageEnabled()) {
+        const uploaded = await uploadToSupabaseStorage({
+          localFilePath: req.file.path,
+          filename: req.file.filename,
+          mimeType: req.file.mimetype,
+        });
+        return res.json({ url: uploaded.url, storage: 'supabase', bucket: uploaded.bucket });
+      }
+      return res.json({
+        url: publicUrlFor(req, `/uploads/${req.file.filename}`),
+        storage: 'local',
+      });
+    } catch (err) {
+      return next(err);
+    }
   }
 );
 

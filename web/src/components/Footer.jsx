@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { useSite } from '../api/SiteContext';
+import { getSiteContact } from '../api/contactInfo';
 
 const ICONS = {
   linkedin: 'M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14.1V21h-4v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21H9V9Z',
@@ -14,14 +15,14 @@ const ICONS = {
 export default function Footer() {
   const { content } = useSite();
   const social = content?.social || {};
-  const contact = content?.contact || {};
+  const info = getSiteContact(content);
   const links = Object.entries(social).filter(([, v]) => v);
   return (
     <footer className="site-footer">
       <div className="wrap foot-top">
         <div className="foot-brand-col">
           <Logo />
-          <p className="foot-tagline">Industrial Machine Monitoring (MDMS), PLC Integration, Edge Dataloggers &amp; AI Smart Parking — engineered in Faridabad, India.</p>
+          <p className="foot-tagline">{info.tagline}</p>
           {links.length > 0 && (
             <div className="foot-social">
               {links.map(([k, url]) => ICONS[k] && (
@@ -50,11 +51,11 @@ export default function Footer() {
         </div>
         <div className="foot-col">
           <h4>Get in touch</h4>
-          <a href={`mailto:${contact.email || 'rvmaitech2026@gmail.com'}`}>{contact.email || 'rvmaitech2026@gmail.com'}</a>
-          <a href={`tel:${(contact.phone || '+91 70520 50656').replace(/\s+/g, '')}`}>{contact.phone || '+91 70520 50656'}</a>
-          <a href="https://wa.me/917052050656" target="_blank" rel="noreferrer" style={{ color: '#4ade80', fontWeight: 600 }}>WhatsApp Engineering Team →</a>
+          <a href={`mailto:${info.email}`}>{info.email}</a>
+          <a href={info.phoneHref}>{info.phone}</a>
+          <a href={info.waUrl('Hello RvmAiTech Team! I would like to discuss an automation requirement.')} target="_blank" rel="noreferrer" style={{ color: '#4ade80', fontWeight: 600 }}>WhatsApp Engineering Team →</a>
           <span className="foot-addr" style={{ display: 'block', color: '#9fb2ce', fontSize: 14, padding: '5px 0' }}>
-            {contact.address || 'Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India'}
+            {info.address}
           </span>
         </div>
       </div>

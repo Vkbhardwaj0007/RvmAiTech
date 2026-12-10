@@ -61,7 +61,8 @@ function load(env = process.env) {
   const serveClient = behindKnownProxy ? true : (env.SERVE_CLIENT !== undefined && env.SERVE_CLIENT !== '' ? bool(env.SERVE_CLIENT) : true);
 
   /* ---------- JWT secret ---------- */
-  let jwtSecret = env.JWT_SECRET || 'rvmaitech_secure_production_jwt_secret_token_9xK2pQ7wRt5mZ8nLc3vBs6';
+  // Kabhi bhi production JWT secret code me hardcode mat karo — hamesha env var JWT_SECRET se lo
+  let jwtSecret = env.JWT_SECRET || '';
   if (!jwtSecret && isTest) jwtSecret = 'test-only-secret-not-for-production-0123456789';
   if (!jwtSecret) problems.push('JWT_SECRET is required');
   else {
@@ -91,14 +92,17 @@ function load(env = process.env) {
   /* ---------- Proxy ---------- */
   // Trust proxy is automatically 1 on cloud proxies (Render, Vercel, Railway, etc.)
 
-  const defaultMongoUri = 'mongodb+srv://vkbhardwaj9580_db_user:yaO4TfQm37Z8KpFAtnNw1JXL@cluster0.pebt4f9.mongodb.net/rvmaitech?retryWrites=true&w=majority&appName=Cluster0';
+  /* ---------- Database URI ---------- */
+  // MongoDB password kabhi bhi code me mat likho — hamesha MONGO_URI env var se aaye
+  const mongoUri = env.MONGO_URI || '';
+  if (!mongoUri && !isTest) problems.push('MONGO_URI is required');
 
   const cfg = {
     nodeEnv,
     isProd,
     isTest,
     port: int(env.PORT, 4000),
-    mongoUri: env.MONGO_URI || defaultMongoUri,
+    mongoUri,
     jwtSecret,
     accessTokenTtl: durationToSeconds(env.ACCESS_TOKEN_TTL || env.JWT_EXPIRES_IN, 15 * 60),
     refreshTokenTtl: durationToSeconds(env.REFRESH_TOKEN_TTL, 7 * 86400),

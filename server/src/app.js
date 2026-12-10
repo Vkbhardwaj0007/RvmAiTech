@@ -18,6 +18,7 @@ const crypto = require('crypto');
 const { config } = require('./config/env');
 const { mongoSanitize } = require('./lib/sanitize');
 const audit = require('./lib/audit');
+const { renderIndexHtml } = require('./lib/seoHtml');
 
 const contentRouter = require('./routes/contentRoutes');
 
@@ -150,8 +151,21 @@ app.use(
         objectSrc: ["'none'"],
         scriptSrc: [SELF, ...INLINE_SCRIPT_HASHES, ...extra('CSP_EXTRA_SCRIPT_SRC')],
         styleSrc: [SELF, "'unsafe-inline'", ...extra('CSP_EXTRA_STYLE_SRC')],
-        imgSrc: [SELF, 'data:', 'blob:', ...extra('CSP_EXTRA_IMG_SRC')],
-        mediaSrc: [SELF, 'data:', 'blob:', ...extra('CSP_EXTRA_MEDIA_SRC')],
+        imgSrc: [
+          SELF,
+          'data:',
+          'blob:',
+          ...(process.env.SUPABASE_URL ? [String(process.env.SUPABASE_URL).trim().replace(/\/+$/, '')] : []),
+          ...extra('CSP_EXTRA_IMG_SRC'),
+        ],
+        mediaSrc: [
+          SELF,
+          'data:',
+          'blob:',
+          ...(process.env.SUPABASE_URL ? [String(process.env.SUPABASE_URL).trim().replace(/\/+$/, '')] : []),
+          ...extra('CSP_EXTRA_MEDIA_SRC'),
+        ],
+        frameSrc: [SELF, 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
         fontSrc: [SELF, 'data:', ...extra('CSP_EXTRA_FONT_SRC')],
         connectSrc: [SELF, 'https://erp-rvmaitech.onrender.com', ...config.corsOrigins, ...extra('CSP_EXTRA_CONNECT_SRC')],
         formAction: [SELF],
@@ -444,8 +458,10 @@ app.get('/api/menu', (req, res) => {
 
 const resolvedClientDist = findClientDist();
 if (config.serveClient !== false && resolvedClientDist) {
-  app.use(express.static(resolvedClientDist));
-  app.get('*', (req, res, next) => {
+  // index: false taaki '/' par bhi renderIndexHtml chale aur dynamic SEO/verification tags inject hon
+  app.use(express.static(resolvedClientDist, { index: false }));
+  // SPA routes par index.html serve karo — saath me Admin SEO & Google Verification tag inject karo
+  app.get('*', async (req, res, next) => {
     if (
       req.path.startsWith('/api') ||
       req.path.startsWith('/uploads') ||
@@ -454,7 +470,12 @@ if (config.serveClient !== false && resolvedClientDist) {
     ) {
       return next();
     }
-    res.sendFile(path.join(resolvedClientDist, 'index.html'));
+    try {
+      const html = await renderIndexHtml(resolvedClientDist);
+      res.type('html').send(html);
+    } catch {
+      res.sendFile(path.join(resolvedClientDist, 'index.html'));
+    }
   });
   console.log(`Serving frontend from: ${resolvedClientDist}`);
 } else {

@@ -1,8 +1,12 @@
 import { PageHero } from './_hero.jsx';
 import Seo from '../components/Seo';
+import { useSite } from '../api/SiteContext';
+import { getSiteContact } from '../api/contactInfo';
 import { ShieldCheck, Camera, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function PrivacyPolicy() {
+  const { content } = useSite();
+  const info = getSiteContact(content);
   return (
     <>
       <Seo
@@ -72,9 +76,9 @@ export default function PrivacyPolicy() {
           </p>
           <div style={{ background: '#f8fbff', border: '1px solid #dce8f8', borderRadius: 12, padding: '20px 24px', marginTop: 16 }}>
             <b style={{ color: '#0d2649', fontSize: 16 }}>RvmAiTech</b>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}><MapPin size={16} color="#f47b20" /> Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Mail size={16} color="#f47b20" /> <a href="mailto:rvmaitech2026@gmail.com" style={{ color: '#1351b4' }}>rvmaitech2026@gmail.com</a></div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Phone size={16} color="#f47b20" /> <a href="tel:+917052050656" style={{ color: '#1351b4' }}>+91 70520 50656</a></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}><MapPin size={16} color="#f47b20" /> {info.address}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Mail size={16} color="#f47b20" /> <a href={`mailto:${info.email}`} style={{ color: '#1351b4' }}>{info.email}</a></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Phone size={16} color="#f47b20" /> <a href={info.phoneHref} style={{ color: '#1351b4' }}>{info.phone}</a></div>
           </div>
         </div>
       </section>

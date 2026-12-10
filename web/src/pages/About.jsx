@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Cpu, ShieldCheck, Users } from 'lucide-react';
+import { MapPin, Phone, Mail, ShieldCheck, Users } from 'lucide-react';
 import client from '../api/client';
+import { useSite } from '../api/SiteContext';
+import { getSiteContact } from '../api/contactInfo';
 import { PageHero } from './_hero.jsx';
 import Seo from '../components/Seo';
 
 export default function About() {
+  const { content } = useSite();
+  const info = getSiteContact(content);
   const [a, setA] = useState(null);
   useEffect(() => { client.get('/site/about').then((r) => setA(r.data.value)).catch(() => {}); }, []);
   const heading = a?.heading || 'In-House Industrial Automation & AI Engineering from Faridabad';
@@ -68,15 +72,15 @@ export default function About() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14.5, color: '#2a3a52' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                 <MapPin size={18} color="#f47b20" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span><b>Address:</b> Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India</span>
+                <span><b>Address:</b> {info.address}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Phone size={18} color="#1351b4" style={{ flexShrink: 0 }} />
-                <a href="tel:+917052050656" style={{ color: '#0d2649', fontWeight: 600 }}>+91 70520 50656</a>
+                <a href={info.phoneHref} style={{ color: '#0d2649', fontWeight: 600 }}>{info.phone}</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Mail size={18} color="#1351b4" style={{ flexShrink: 0 }} />
-                <a href="mailto:rvmaitech2026@gmail.com" style={{ color: '#1351b4', fontWeight: 600 }}>rvmaitech2026@gmail.com</a>
+                <a href={`mailto:${info.email}`} style={{ color: '#1351b4', fontWeight: 600 }}>{info.email}</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#15803d', fontWeight: 600 }}>
                 <ShieldCheck size={18} color="#16a34a" style={{ flexShrink: 0 }} />

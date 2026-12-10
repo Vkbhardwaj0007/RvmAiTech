@@ -3,15 +3,14 @@ import { useSearchParams } from 'react-router-dom';
 import client from '../api/client';
 import { PageHero } from './_hero.jsx';
 import { useSite } from '../api/SiteContext';
+import { getSiteContact } from '../api/contactInfo';
 import Seo from '../components/Seo';
 
 export default function Contact() {
   const [params] = useSearchParams();
   const { content } = useSite();
-  const info = content?.contact || {};
-  const email = info.email || 'rvmaitech2026@gmail.com';
-  const phone = info.phone || '+91 70520 50656';
-  const address = info.address || 'Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India';
+  const info = getSiteContact(content);
+  const { email, phone, phoneHref, address, waUrl } = info;
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState('');
@@ -60,7 +59,7 @@ export default function Contact() {
             <span className="ci-ico">☎</span>
             <div>
               <b>Phone</b><br />
-              <a href={`tel:${phone.replace(/\s+/g, '')}`} style={{ color: 'inherit', textDecoration: 'none' }}>{phone}</a>
+              <a href={phoneHref} style={{ color: 'inherit', textDecoration: 'none' }}>{phone}</a>
             </div>
           </div>
           <div className="cinfo">
@@ -73,13 +72,13 @@ export default function Contact() {
           <div className="cinfo">
             <span className="ci-ico">⚑</span>
             <div>
-              <b>Faridabad Office</b><br />
+              <b>Office Address</b><br />
               <span>{address}</span>
             </div>
           </div>
           <div style={{ marginTop: 14 }}>
             <a
-              href="https://wa.me/917052050656?text=Hello%20RvmAiTech%20Team!%20I%20would%20like%20to%20book%20a%20demo%20or%20discuss%20an%20automation%20requirement."
+              href={waUrl('Hello RvmAiTech Team! I would like to book a demo or discuss an automation requirement.')}
               target="_blank"
               rel="noreferrer"
               className="btn"
@@ -98,7 +97,7 @@ export default function Contact() {
                 textDecoration: 'none',
               }}
             >
-              <span>💬 Chat Directly on WhatsApp (+91 70520 50656)</span>
+              <span>💬 Chat Directly on WhatsApp ({phone})</span>
             </a>
           </div>
         </div>
