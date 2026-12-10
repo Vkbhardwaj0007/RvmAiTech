@@ -7,11 +7,11 @@ import { useSite } from '../api/SiteContext';
 const PRODUCTS = [
   'MDMS (Machine Data Monitoring)',
   'Industrial Edge Datalogger',
-  'Smart Parking Management System',
+  'AI Smart Parking System (ANPR)',
   'Smart Home Automation',
-  'CampusCloud School ERP',
-  'GrandStay Hotel & Resort PMS',
-  'Custom Robotics & Vision Inspection',
+  'Custom PLC / PCB / Vision QC',
+  'School ERP Suite (Custom)',
+  'Hotel & Resort PMS (Coming Soon — Early Access)',
 ];
 
 export default function DemoRequestModal({ isOpen, onClose, initialProduct = '' }) {

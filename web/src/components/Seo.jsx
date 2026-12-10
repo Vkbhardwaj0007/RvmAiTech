@@ -1,12 +1,42 @@
 import { useEffect } from 'react';
-export default function Seo({ title, description }) {
+
+function setMeta(selector, attr, name, content) {
+  if (!content) return;
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+export default function Seo({ title, description, path }) {
   useEffect(() => {
-    document.title = title ? `${title} · RvmAiTech` : 'RvmAiTech — Robotics, Vision & Machine Intelligence';
+    const fullTitle = title
+      ? `${title} · RvmAiTech`
+      : 'RvmAiTech — Machine Monitoring (MDMS), PLC Integration & AI Smart Parking';
+    document.title = fullTitle;
+
     if (description) {
-      let m = document.querySelector('meta[name="description"]');
-      if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
-      m.content = description;
+      setMeta('meta[name="description"]', 'name', 'description', description);
+      setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+      setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     }
-  }, [title, description]);
+
+    setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
+
+    const canonicalUrl = `https://rvmaitech.com${path || window.location.pathname}`;
+    let link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = canonicalUrl;
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  }, [title, description, path]);
+
   return null;
 }

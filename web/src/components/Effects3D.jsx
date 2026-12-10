@@ -224,10 +224,16 @@ function useHeroParallax() {
   }, []);
 }
 
-/* ---------- 3. 3D scroll-build reveal (scrolling down AND scrolling back up) ---------- */
+/* ---------- 3. 3D scroll-build reveal (desktop only — skipped on mobile for fast scrolling) ---------- */
 function useReveal() {
   useLayoutEffect(() => {
-    if (reduceMotion() || !('IntersectionObserver' in window) || !('MutationObserver' in window)) return undefined;
+    if (
+      reduceMotion() ||
+      !finePointer() ||
+      window.innerWidth < 768 ||
+      !('IntersectionObserver' in window) ||
+      !('MutationObserver' in window)
+    ) return undefined;
     const main = document.body;
     const timers = new WeakMap();
 

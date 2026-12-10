@@ -2,20 +2,24 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const STR = {
   en: {
-    get_quote: 'Get a quote',
-    book_audit: 'Book Audit',
-    hero_eyebrow: 'MDMS Intelligence · 30%+ Downtime Reduction · Live OEE',
-    hero_l1: 'Smarter Machines.', hero_l2: 'Measurable ROI.',
-    hero_lead: 'Transform factory operations with MDMS (Machine Data Management System) and non-intrusive edge datalogging. Track live machine status, automate shift OEE, and cut unplanned downtime by 30% or more.',
-    hero_cta1: 'Book MDMS Demo', hero_cta2: 'Explore Solutions',
+    get_quote: 'Get a Quote',
+    book_audit: 'Book Demo',
+    hero_eyebrow: 'Industrial Automation & AI Systems · Faridabad, India',
+    hero_l1: 'Machine Monitoring (MDMS),',
+    hero_l2: 'PLC Integration & Smart Parking.',
+    hero_lead: 'Non-intrusive edge dataloggers, real-time factory OEE & PLC telemetry, and automated ANPR Smart Parking systems — engineered in-house from DIN-rail hardware to cloud dashboards.',
+    hero_cta1: 'Book a Free Demo',
+    hero_cta2: 'Explore Core Products',
   },
   hi: {
     get_quote: 'कोटेशन लें',
-    book_audit: 'ऑडिट बुक करें',
-    hero_eyebrow: 'MDMS इंटेलिजेंस · 30%+ डाउनटाइम में कमी · लाइव OEE',
-    hero_l1: 'स्मार्ट मशीनें।', hero_l2: 'मापने योग्य ROI।',
-    hero_lead: 'MDMS (मशीन डेटा मैनेजमेंट सिस्टम) और एज डेटालॉगर से अपनी फैक्ट्री को स्मार्ट बनाएं। रियल-टाइम मशीन स्टेटस ट्रैक करें, शिफ्ट OEE कैलकुलेट करें और डाउनटाइम 30% तक घटाएं।',
-    hero_cta1: 'MDMS डेमो बुक करें', hero_cta2: 'सॉल्यूशन्स देखें',
+    book_audit: 'डेमो बुक करें',
+    hero_eyebrow: 'इंडस्ट्रियल ऑटोमेशन और AI सिस्टम्स · फरीदाबाद, भारत',
+    hero_l1: 'मशीन मॉनिटरिंग (MDMS),',
+    hero_l2: 'PLC इंटीग्रेशन और स्मार्ट पार्किंग।',
+    hero_lead: 'फैक्ट्रियों के लिए नॉन-इंट्रूसिव एज डेटालॉगर, लाइव OEE और PLC मॉनिटरिंग, और ऑटोमेटेड ANPR स्मार्ट पार्किंग सिस्टम — इन-हाउस हार्डवेयर और डैशबोर्ड के साथ।',
+    hero_cta1: 'फ्री डेमो बुक करें',
+    hero_cta2: 'मुख्य प्रोडक्ट्स देखें',
   },
 };
 // nav label map en -> hi

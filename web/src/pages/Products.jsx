@@ -39,9 +39,9 @@ const CAT_INTRO = {
     plcs: ['Student Lifecycle & Admissions', 'Automated Fee Management', 'Biometric & RFID Attendance', 'Parent Mobile App & SMS Alerts', 'Examination & Grading', 'Transport & GPS Bus Tracking'],
   },
   'Hotel ERP': {
-    title: 'Hotel ERP — Intelligent Hospitality Property Management',
-    text: 'All-in-one Property Management System (PMS) designed for hotels, resorts, and restaurants. Streamline front-desk reservations, express check-in, restaurant POS billing, housekeeping task automation, and inventory control.',
-    plcs: ['Front Desk & Reservation Engine', 'Restaurant & Bar POS', 'Housekeeping & Maintenance', 'Inventory & Kitchen Recipe Stock', 'Guest CRM & Invoicing', 'Channel Manager Integration'],
+    title: 'Hotel ERP — Hospitality Property Management (Coming Soon)',
+    text: 'Currently in active development. Planned capabilities include front-desk reservations, check-in/out billing, restaurant POS, and housekeeping workflows. Contact us to join the early-access pilot.',
+    plcs: ['In Development (Coming Soon)', 'Front Desk & Reservations', 'Restaurant POS', 'Housekeeping Workflows', 'Guest Billing'],
   },
 };
 

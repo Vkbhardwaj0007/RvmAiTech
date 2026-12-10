@@ -362,7 +362,7 @@ export default function RoiCalculator({ onOpenQuote }) {
 
               <div style={{ fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.5 }}>
                 <CheckCircle2 size={14} color="#22c55e" style={{ display: 'inline', marginRight: '6px', verticalAlign: 'middle' }} />
-                Based on historical data across 50+ manufacturing plants reducing average unplanned stoppage by 36% via RvmAiTech real-time telemetry.
+                Illustrative estimate assuming a 36% reduction in unplanned stoppages via real-time breakdown alerts and automated shift logging. Actual savings depend on plant baseline.
               </div>
             </>
           ) : (

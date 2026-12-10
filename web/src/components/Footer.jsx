@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="wrap foot-top">
         <div className="foot-brand-col">
           <Logo />
-          <p className="foot-tagline">Robotics, Vision &amp; Machine Intelligence. We build intelligent automation for process, home and industry.</p>
+          <p className="foot-tagline">Industrial Machine Monitoring (MDMS), PLC Integration, Edge Dataloggers &amp; AI Smart Parking — engineered in Faridabad, India.</p>
           {links.length > 0 && (
             <div className="foot-social">
               {links.map(([k, url]) => ICONS[k] && (
@@ -33,27 +33,29 @@ export default function Footer() {
         <div className="foot-col">
           <h4>Company</h4>
           <Link to="/about">About Us</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/technologies">Technologies</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/leadership">Leadership &amp; Team</Link>
+          <Link to="/projects">Live 3D Demos &amp; Projects</Link>
+          <Link to="/software-development">Other Engineering Services</Link>
+          <Link to="/privacy">Privacy Policy (incl. ANPR)</Link>
           <Link to="/terms">Terms &amp; Conditions</Link>
         </div>
         <div className="foot-col">
-          <h4>Products</h4>
-          <Link to="/products">All Products</Link>
+          <h4>Core Products</h4>
           <Link to="/products?category=MDMS">MDMS (Machine Monitoring)</Link>
-          <Link to="/products?category=Datalogger">Edge Datalogger</Link>
-          <Link to="/products?category=Smart%20Parking">Smart Parking</Link>
+          <Link to="/products?category=Datalogger">Industrial Edge Datalogger</Link>
+          <Link to="/products?category=Smart%20Parking">AI Smart Parking (ANPR)</Link>
           <Link to="/products?category=Smart%20Home%20Automation">Smart Home Automation</Link>
-          <Link to="/products?category=School%20ERP">School &amp; Hotel ERP</Link>
-          <Link to="/contact">Request a quote</Link>
+          <Link to="/products">All Products &amp; Calculators</Link>
+          <Link to="/contact">Book a Demo / Get Quote</Link>
         </div>
         <div className="foot-col">
           <h4>Get in touch</h4>
-          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-          {contact.phone && <a href={`tel:${contact.phone}`}>{contact.phone}</a>}
-          {contact.address && <span className="foot-addr" style={{ display: 'block', color: '#9fb2ce', fontSize: 14, padding: '5px 0' }}>{contact.address}</span>}
+          <a href={`mailto:${contact.email || 'rvmaitech2026@gmail.com'}`}>{contact.email || 'rvmaitech2026@gmail.com'}</a>
+          <a href={`tel:${(contact.phone || '+91 70520 50656').replace(/\s+/g, '')}`}>{contact.phone || '+91 70520 50656'}</a>
+          <a href="https://wa.me/917052050656" target="_blank" rel="noreferrer" style={{ color: '#4ade80', fontWeight: 600 }}>WhatsApp Engineering Team →</a>
+          <span className="foot-addr" style={{ display: 'block', color: '#9fb2ce', fontSize: 14, padding: '5px 0' }}>
+            {contact.address || 'Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India'}
+          </span>
         </div>
       </div>
       <div className="wrap foot-bottom">

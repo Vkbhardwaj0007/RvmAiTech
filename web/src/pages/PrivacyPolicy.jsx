@@ -1,69 +1,83 @@
 import { PageHero } from './_hero.jsx';
 import Seo from '../components/Seo';
-import { ShieldCheck, Lock, FileText, Mail, MapPin } from 'lucide-react';
+import { ShieldCheck, Camera, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function PrivacyPolicy() {
   return (
     <>
       <Seo
-        title="Privacy Policy | RvmAiTech"
-        description="Privacy policy of RvmAiTech. Learn how we collect, handle and safeguard your business and contact data."
+        title="Privacy Policy"
+        description="Privacy policy of RvmAiTech covering website enquiries, industrial MDMS telemetry, and Smart Parking ANPR camera & license plate data protection."
+        path="/privacy"
       />
-      <PageHero kicker="Legal & Compliance" title="Privacy Policy" sub="Your trust and data security are fundamental to our engineering partnerships." />
+      <PageHero kicker="Legal & Compliance" title="Privacy Policy" sub="Transparent data handling for website visitors, industrial MDMS clients, and Smart Parking ANPR deployments." />
 
       <section style={{ padding: '70px 0 90px', background: '#ffffff' }}>
         <div className="wrap" style={{ maxWidth: 860, color: '#3f4d63', fontSize: 16, lineHeight: 1.8 }}>
           <div style={{ background: '#f5f9ff', border: '1px solid #d4e3f8', borderRadius: 14, padding: '20px 24px', marginBottom: 36, display: 'flex', alignItems: 'center', gap: 14 }}>
             <ShieldCheck size={28} color="#1351b4" style={{ flexShrink: 0 }} />
             <div>
-              <b style={{ color: '#0d2649', fontSize: 16 }}>Last Updated: November 2026</b>
-              <div style={{ fontSize: 14, color: '#5b6c84' }}>Effective for all clients, visitors, and commercial partners interacting with RvmAiTech.</div>
+              <b style={{ color: '#0d2649', fontSize: 16 }}>Last Updated: December 2026</b>
+              <div style={{ fontSize: 14, color: '#5b6c84' }}>Applicable to RvmAiTech website visitors, industrial MDMS/IoT customers, and Smart Parking facility operators &amp; end-users.</div>
             </div>
           </div>
 
-          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>1. Information We Collect</h3>
+          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>1. Information We Collect on Our Website</h3>
           <p>
-            When you interact with <b>RvmAiTech</b> (through our website, quotation requests, product demo forms, or direct email/WhatsApp communication), we collect only the necessary operational data, including:
+            When you interact with <b>RvmAiTech</b> through our website enquiry forms, demo booking requests, or direct email/WhatsApp channels, we collect only operational information required to respond to your request:
           </p>
           <ul style={{ paddingLeft: 22, marginBottom: 20 }}>
-            <li><b>Contact Details:</b> Name, business email, telephone/WhatsApp number, designation, and company/plant name.</li>
-            <li><b>Technical &amp; Project Requirements:</b> Information regarding your machinery, PLCs, production lines, or home premises shared for solution scoping and quotations.</li>
-            <li><b>Usage Telemetry &amp; Analytics:</b> Anonymized site interaction metrics via Google Analytics (browser type, device resolution, pages viewed) to improve user experience.</li>
+            <li><b>Contact Details:</b> Name, business email, phone/WhatsApp number, designation, and company or facility name.</li>
+            <li><b>Project &amp; Technical Requirements:</b> Machine types, PLC models, parking bay count, or automation scope shared voluntarily for scoping and quotation.</li>
+            <li><b>Basic Usage Analytics:</b> Aggregated, non-personally-identifiable site performance metrics (pages visited, browser type) used to improve website reliability.</li>
           </ul>
 
           <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>2. How We Use Your Data</h3>
-          <p>
-            We process your information strictly for legitimate commercial and technical engineering purposes:
-          </p>
           <ul style={{ paddingLeft: 22, marginBottom: 20 }}>
-            <li>To evaluate your automation requirements and deliver customized technical proposals and commercial quotations.</li>
-            <li>To schedule and conduct live demonstrations of MDMS, Industrial Dataloggers, Smart Parking, and ERP platforms.</li>
-            <li>To deliver on-site commissioning, customer support, and system maintenance.</li>
-            <li>We <b>never</b> sell, rent, or trade your personal or industrial data to third-party marketing brokers.</li>
+            <li>To prepare technical proposals, commercial quotations, and architecture recommendations.</li>
+            <li>To schedule and deliver live demos, pilot deployments, and on-site engineering support.</li>
+            <li>We <b>never</b> sell, rent, or share your personal contact details, plant data, or vehicle logs with third-party data brokers or advertisers.</li>
           </ul>
 
-          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>3. Industrial Data Confidentiality (MDMS &amp; Edge Hardware)</h3>
+          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>3. Industrial Data Confidentiality (MDMS &amp; Edge Dataloggers)</h3>
           <p>
-            We adhere to strict confidentiality regarding your plant’s operational telemetry, cycle counts, machine architectures, and proprietary production data. All customer installations use secure, encrypted data channels (TLS/SSL, authenticated MQTT, isolated RS485 loops) with strict role-based access control.
+            All factory machine telemetry — including shift counts, PLC registers, downtime codes, and OEE metrics — remains the exclusive property of the client plant. Systems can be deployed <b>100% on-premise inside the factory LAN</b> or via encrypted TLS/SSL cloud channels with role-based access control.
           </p>
 
-          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>4. Data Protection &amp; Security</h3>
+          {/* DEDICATED SMART PARKING ANPR & LICENSE PLATE DATA SECTION */}
+          <div style={{ background: '#f8fbff', border: '1.5px solid #bfdbfe', borderRadius: 14, padding: '24px 26px', margin: '32px 0' }}>
+            <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 0, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Camera size={22} color="#1351b4" /> 4. Smart Parking: ANPR Camera, License Plate &amp; Visitor Data
+            </h3>
+            <p style={{ marginTop: 0 }}>
+              For commercial, residential, and industrial facilities deploying the <b>RvmAiTech AI Smart Parking System</b>, Automatic Number Plate Recognition (ANPR) cameras and gate kiosks process vehicle and session data strictly for access control, occupancy tracking, and automated billing:
+            </p>
+            <ul style={{ paddingLeft: 22, marginBottom: 14 }}>
+              <li><b>Data Captured at Entry/Exit:</b> Vehicle registration plate image &amp; OCR text (e.g., HSRP number), vehicle category (car/bike/EV/commercial), entry &amp; exit timestamps, assigned parking bay ID, and payment transaction reference (UPI/receipt ID). Optional kiosk registration may collect visitor name and mobile number solely for digital receipt / WhatsApp bill delivery.</li>
+              <li><b>No Biometric or Facial Recognition:</b> ANPR cameras are angled and configured exclusively for vehicle license plate detection; RvmAiTech does not perform facial recognition or biometric profiling of drivers or passengers.</li>
+              <li><b>Data Controller &amp; Storage Location:</b> The parking facility owner/operator acts as the primary Data Fiduciary/Controller. RvmAiTech supports <b>local on-premise edge storage</b> inside the facility’s guard-room server so camera footage never leaves the premises unless cloud sync is explicitly enabled by the operator.</li>
+              <li><b>Retention &amp; Automatic Purge:</b> Raw gate camera snapshots and license plate logs follow configurable auto-deletion schedules (default <b>30 to 90 days</b>, or as required by local law/security policy). Billing audit summaries are retained only as required for statutory accounting compliance.</li>
+              <li><b>Signage &amp; Visitor Rights (India DPDP Act):</b> Facility operators are advised to display clear ANPR/CCTV monitoring notices at parking entrances. Visitors may request access, correction, or deletion of their session contact details through the facility operator or by contacting our compliance desk below.</li>
+            </ul>
+          </div>
+
+          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>5. Data Protection &amp; Security Controls</h3>
           <p>
-            We implement industry-standard technical measures, including HTTPS SSL encryption, secure credential hashing (Argon2 / Bcrypt), firewalled server infrastructure, and strict HTTP security headers (Helmet, CSRF protection, Content Security Policies) to safeguard your data against unauthorized access.
+            We apply industry-standard safeguards including HTTPS/TLS encryption in transit, hashed authentication credentials, role-based access control, firewalled servers, and strict HTTP security headers to protect against unauthorized access or tampering.
           </p>
 
-          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>5. Contact &amp; Grievance Redressal</h3>
+          <h3 style={{ color: '#0d2649', fontSize: 22, marginTop: 32, marginBottom: 12 }}>6. Contact &amp; Grievance Redressal</h3>
           <p>
-            If you have questions, corrections, or concerns regarding your data privacy, please contact our compliance desk:
+            For any privacy questions, ANPR data deletion requests, or compliance enquiries, please contact our team:
           </p>
           <div style={{ background: '#f8fbff', border: '1px solid #dce8f8', borderRadius: 12, padding: '20px 24px', marginTop: 16 }}>
-            <b style={{ color: '#0d2649', fontSize: 16 }}>RvmAiTech Automation Private Solutions</b>
+            <b style={{ color: '#0d2649', fontSize: 16 }}>RvmAiTech</b>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}><MapPin size={16} color="#f47b20" /> Sharmik Vihar, Sector 31, Faridabad, Haryana — 121003, India</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Mail size={16} color="#f47b20" /> rvmaitech2026@gmail.com</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Mail size={16} color="#f47b20" /> <a href="mailto:rvmaitech2026@gmail.com" style={{ color: '#1351b4' }}>rvmaitech2026@gmail.com</a></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}><Phone size={16} color="#f47b20" /> <a href="tel:+917052050656" style={{ color: '#1351b4' }}>+91 70520 50656</a></div>
           </div>
         </div>
       </section>
     </>
   );
 }
-

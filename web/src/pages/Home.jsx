@@ -29,10 +29,10 @@ import { canRun3D } from '../components/heroScene3DSupport';
 const HeroScene3D = lazy(() => import('../components/HeroScene3D'));
 
 const FB_STATS = [
-  { value: '50+', label: 'Automation projects' },
-  { value: '10+', label: 'Years of expertise' },
-  { value: '99%', label: 'System uptime' },
-  { value: '24/7', label: 'Support & monitoring' },
+  { value: 'Zero', label: 'PLC program modification' },
+  { value: '10+ Brands', label: 'PLC & Modbus protocols' },
+  { value: 'In-House', label: 'DIN-rail hardware & software' },
+  { value: '24/7', label: 'Offline buffer & live alerts' },
 ];
 const FB_FLOW = [
   { title: 'Process Analysis', summary: 'Identify tasks and design the workflow' },
@@ -42,12 +42,7 @@ const FB_FLOW = [
   { title: 'Monitoring', summary: '24/7 performance tracking' },
   { title: 'Optimization', summary: 'Continuous improvement' },
 ];
-const FB_IND = ['Textile & Fabric', 'Automotive Parts', 'Packaging', 'Cylinders & Gas', 'Electronics', 'Food & Beverage', 'Warehousing', 'Smart Homes'];
-const FB_TESTI = [
-  { quote: 'Downtime dropped and our quality rejects fell sharply after the vision inspection went live.', author: 'Plant Head, Textile Unit' },
-  { quote: 'A clear payback and a team that actually understands the shop floor.', author: 'Operations Manager, Auto Parts' },
-  { quote: 'Real-time production data changed how we run every shift.', author: 'Director, Packaging Co.' },
-];
+const FB_IND = ['Textile & Fabric', 'Automotive Parts', 'Packaging', 'Cylinders & Gas', 'Electronics', 'Food & Beverage', 'Warehousing', 'Smart Buildings'];
 
 export default function Home() {
   const { content } = useSite();
@@ -72,7 +67,6 @@ export default function Home() {
   const [workflow, setWorkflow] = useState([]);
   const [stats, setStats] = useState([]);
   const [industries, setIndustries] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
   const [clients, setClients] = useState([]);
 
   useEffect(() => {
@@ -82,18 +76,19 @@ export default function Home() {
     client.get('/workflow').then((r) => setWorkflow(r.data.items || [])).catch(() => {});
     client.get('/stats').then((r) => setStats(r.data.items || [])).catch(() => {});
     client.get('/industries').then((r) => setIndustries(r.data.items || [])).catch(() => {});
-    client.get('/testimonials').then((r) => setTestimonials(r.data.items || [])).catch(() => {});
     client.get('/clients').then((r) => setClients(r.data.items || [])).catch(() => {});
   }, []);
 
   const statList = stats.length ? stats : FB_STATS;
   const flowList = workflow.length ? workflow : FB_FLOW;
   const indList = industries.length ? industries.map((i) => i.title) : FB_IND;
-  const testiList = testimonials.length ? testimonials : FB_TESTI;
 
   return (
     <>
-      <Seo title="Intelligent Automation" description="RvmAiTech builds intelligent automation — process, home and industrial — with robotics, computer vision and machine intelligence." />
+      <Seo
+        title="Machine Monitoring (MDMS), PLC Integration & AI Smart Parking"
+        description="Industrial machine monitoring (MDMS), non-intrusive PLC edge dataloggers, AI ANPR Smart Parking systems, and smart building IoT engineered in Faridabad, India by RvmAiTech."
+      />
       {/* HERO */}
       <section className="hero" id="hero">
         {heroImg
@@ -107,9 +102,9 @@ export default function Home() {
           </Suspense>
         )}
         <div className="wrap hero-inner">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(13, 38, 73, 0.65)', border: '1px solid rgba(244, 123, 32, 0.7)', padding: '7px 18px', borderRadius: 30, fontSize: 13.5, fontWeight: 600, color: '#ffd5ad', marginBottom: 18, backdropFilter: 'blur(10px)', boxShadow: '0 8px 24px rgba(0,0,0,0.35)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(13, 38, 73, 0.72)', border: '1px solid rgba(244, 123, 32, 0.75)', padding: '7px 18px', borderRadius: 30, fontSize: 13.5, fontWeight: 600, color: '#ffd5ad', marginBottom: 18, backdropFilter: 'blur(10px)', boxShadow: '0 8px 24px rgba(0,0,0,0.35)' }}>
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#f47b20', boxShadow: '0 0 10px #f47b20' }}></span>
-            <span><b>MDMS Intelligence:</b> Real-Time Machine Telemetry · 30%+ Downtime Reduction · Live OEE</span>
+            <span>{t('hero_eyebrow')}</span>
           </div>
           <h1>{t('hero_l1')}<br /><span className="t2">{t('hero_l2')}</span></h1>
           <p className="lead" style={{ maxWidth: '64ch' }}>{t('hero_lead')}</p>
@@ -122,19 +117,13 @@ export default function Home() {
             >
               {t('hero_cta1')}
             </button>
-            <button
-              type="button"
-              onClick={() => openAuditModal()}
-              className="btn btn-3d-cyan"
-            >
-              Book Company Audit
-            </button>
-            <a href="#solutions" className="btn btn-ghost">{t('hero_cta2')}</a>
+            <a href="#solutions" className="btn btn-3d-cyan">{t('hero_cta2')}</a>
+            <Link to="/projects" className="btn btn-ghost">Try Live 3D Demos</Link>
           </div>
           <div className="hero-pills">
-            <div className="hero-pill"><b>30%+ Less</b> machine downtime (MDMS)</div>
-            <div className="hero-pill"><b>Zero Code Change</b> edge datalogging</div>
-            <div className="hero-pill"><b>100% Live</b> shop-floor OEE</div>
+            <div className="hero-pill"><b>MDMS &amp; Datalogger</b> — Live OEE &amp; PLC telemetry</div>
+            <div className="hero-pill"><b>AI Smart Parking</b> — ANPR cameras &amp; UPI billing</div>
+            <div className="hero-pill"><b>Zero PLC Rewiring</b> — Opto-isolated DIN-rail edge</div>
           </div>
         </div>
       </section>

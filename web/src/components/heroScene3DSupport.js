@@ -1,17 +1,15 @@
 /**
  * Decides whether the WebGL hero scene is worth loading AT ALL.
  *
- * This lives in its own tiny module, free of any three.js import, so it can be
- * consulted before the lazy chunk is requested. Checking inside the scene
- * component would be too late: React's `lazy()` fetches as soon as the
- * component renders, so a phone would download ~132 KB of three.js only to
- * decide not to use it.
- *
- * Kept deliberately conservative — this is decoration. When in doubt, skip it.
+ * Skips phones, tablets with coarse touch pointers, narrow viewports,
+ * reduced-motion users, and Data Saver connections so mobile devices
+ * never download three.js for background decoration.
  */
 export function canRun3D() {
   if (typeof window === 'undefined') return false;
 
+  if (window.innerWidth < 960) return false;
+  if (window.matchMedia?.('(pointer: coarse)')?.matches) return false;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return false;
   if (navigator.connection?.saveData) return false;
 
